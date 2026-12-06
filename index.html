@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan EMI Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">PERSONAL FINANCE TOOL</p>
+      <h1>Loan EMI Calculator</h1>
+      <p>Estimate your monthly instalment, total interest and repayment schedule.</p>
+    </header>
+
+    <section class="panel">
+      <form id="emi-form">
+        <div class="field">
+          <label for="principal">Loan amount (₹)</label>
+          <input id="principal" type="number" min="1" step="any" value="1000000" required>
+        </div>
+        <div class="field">
+          <label for="rate">Annual interest rate (%)</label>
+          <input id="rate" type="number" min="0" max="100" step="any" value="8.5" required>
+        </div>
+        <div class="field">
+          <label for="tenure">Loan tenure</label>
+          <div class="tenure-row">
+            <input id="tenure" type="number" min="1" step="any" value="20" required>
+            <select id="unit" aria-label="Tenure unit">
+              <option value="years">Years</option>
+              <option value="months">Months</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="calculate-btn">Calculate EMI</button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="summary-card featured">
+        <span>Monthly EMI</span>
+        <strong id="emi">₹0.00</strong>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-card"><span>Principal amount</span><strong id="principal-out">₹0.00</strong></div>
+        <div class="summary-card"><span>Total interest</span><strong id="interest-out">₹0.00</strong></div>
+        <div class="summary-card"><span>Total payment</span><strong id="total-out">₹0.00</strong></div>
+      </div>
+      <div class="panel schedule-panel">
+        <div class="schedule-heading">
+          <div><h2>Amortization schedule</h2><p>Monthly breakup of principal and interest.</p></div>
+          <button id="download-btn" class="secondary" type="button">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Month</th><th>EMI (₹)</th><th>Principal (₹)</th><th>Interest (₹)</th><th>Balance (₹)</th></tr></thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer>For estimation only. Actual lender calculations may differ due to fees, rate changes and rounding.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
